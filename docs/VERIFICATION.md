@@ -1,5 +1,18 @@
 # Verification
 
+## START HERDR (unreleased)
+
+Validated on 2026-12-15 on macOS 26.6.2 with Xcode 27 / Swift 6.4 and Herdr 0.9.5:
+
+- `swift test`: **383 tests passed**, 6 of them new in `ServerStartTests`. They cover:
+  - Starting `herdr server` when the status says it isn't running, and waiting until it does.
+  - Leaving a running server alone.
+  - Reporting a server that ends as it starts, with its exit status, and one that never answers.
+  - The server's environment: no `HERDR_*` variable, Herdr's folder first in `PATH`, and `LANG` defaulting to `C.UTF-8`.
+  - The launcher with real processes: a session of its own, and the exit status of a program that ended or was killed.
+- **Against a real Herdr,** in a scratch home with no server, through `CLIHerdrClient.startLocalServer()` (see [Starting this Mac's server](HERDR-INTEGRATION.md#starting-this-macs-server)). The server answered within 0.3 seconds and served a snapshot. It kept running after the test process ended, as a session leader under launchd, on the scratch home's socket. A second start launched nothing. The default server was never touched, and the scratch one was stopped through its own socket.
+- **Not checked by hand:** the button itself in the queue, the overview and a local session's page. The app built, but its window wasn't put on screen, so as not to take over the Mac in use.
+
 ## Browser profiles (unreleased)
 
 Validated on 2026-12-01 on macOS 26.6.2 with Xcode 27 / Swift 6.4 and Herdr 0.9.5:

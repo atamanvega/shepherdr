@@ -80,7 +80,7 @@ Agents whose conversation Herdr recorded come back where they were, and Shepherd
 
 ## Connect Herdr
 
-Start Herdr normally on your Mac. Shepherdr queries the **local default session** and lists the agents that Herdr itself reports. A shell pane is not an agent: panes without one appear under **Shells**, or in their group when created there, and move into the queue as soon as Herdr detects an agent in them. A shell that shares a Herdr tab with an agent, as a split does, shows inside its session instead, and a tab of shells alone is listed once. Machine status and failure details are in **Settings → Machines**.
+Start Herdr normally on your Mac. If its server isn't running, the queue and the overview say so and offer **START HERDR**, which starts it with `herdr server`; it keeps running after you quit Shepherdr. Shepherdr queries the **local default session** and lists the agents that Herdr itself reports. A shell pane is not an agent: panes without one appear under **Shells**, or in their group when created there, and move into the queue as soon as Herdr detects an agent in them. A shell that shares a Herdr tab with an agent, as a split does, shows inside its session instead, and a tab of shells alone is listed once. Machine status and failure details are in **Settings → Machines**.
 
 Configure SSH machines in Herdr, then refresh Shepherdr:
 
