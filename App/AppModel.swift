@@ -376,6 +376,9 @@ final class AppModel {
     @ObservationIgnored let readiness = ReadinessMonitor()
     /// Whether Shepherdr keeps this Mac from sleeping; off every time it opens.
     let keepAwake = KeepAwake()
+    /// Starting this Mac's Herdr server from START HERDR, and why the last try failed.
+    private(set) var startingHerdr = false
+    private(set) var herdrStartFailure: HerdrFailure?
     /// The relay Shepherdr Remote connects to, off until turned on in Settings → Remote.
     let relay = RemoteRelay()
 
@@ -2033,4 +2036,30 @@ enum SwitchTarget: Identifiable {
     }
 
     var id: VisitStore.Place { place }
+}
+
+// MARK: Starting this Mac's Herdr
+
+extension AppModel {
+    /// Whether this Mac's Herdr server is off, so START HERDR can start it.
+    var localHerdrIsOff: Bool {
+        cluster.machines.first(where: { $0.machine.isLocal })?.connection == .notRunning
+    }
+
+    /// Starts this Mac's Herdr server, at the user's request: `herdr server`, which keeps
+    /// running after Shepherdr quits.
+    func startLocalHerdr() {
+        guard !startingHerdr else { return }
+        startingHerdr = true
+        herdrStartFailure = nil
+        Task {
+            defer { startingHerdr = false }
+            do { try await cluster.startLocalServer() }
+            catch is CancellationError {}
+            catch {
+                herdrStartFailure = error as? HerdrFailure
+                    ?? HerdrFailure(.notRunning, "Could not start Herdr.", detail: error.localizedDescription)
+            }
+        }
+    }
 }

@@ -290,6 +290,9 @@ struct SessionView: View {
             Text(context.machine.failure?.message ?? "This machine is not reachable right now.")
                 .font(Theme.mono(11)).foregroundStyle(Theme.dim).multilineTextAlignment(.center)
             if context.isStale { Text("showing last known state").font(Theme.mono(10)).foregroundStyle(Theme.faint) }
+            if context.machine.machine.isLocal && context.machine.connection == .notRunning {
+                StartHerdrButton(model: model, alignment: .center).padding(.top, 6)
+            }
         }
         .padding(30)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
