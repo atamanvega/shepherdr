@@ -66,6 +66,12 @@ android {
         compose = true
     }
 
+    // Termux's emulator brings a library that starts local processes, which this app never does: what
+    // it shows runs on the Mac. It isn't aligned to 16 KB pages, as Google Play requires.
+    packaging {
+        jniLibs.excludes += "**/libtermux.so"
+    }
+
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
